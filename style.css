@@ -1,0 +1,495 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --accent: #f59e0b;
+  --accent-light: #fef3c7;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --danger: #ef4444;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === App Container === */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+  min-height: 100vh;
+}
+
+/* === Header === */
+.header {
+  text-align: center;
+  padding: 32px 16px 24px;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--gray-500);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* === Tabs === */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--gray-200);
+  border-radius: var(--radius);
+  padding: 4px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  color: var(--gray-500);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.tab:hover {
+  color: var(--gray-700);
+}
+
+.tab.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+/* === Calculator Sections === */
+.calculator {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.calculator.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calc-header {
+  margin-bottom: 24px;
+}
+
+.calc-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.calc-header p {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* === Mode Toggle === */
+.mode-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--gray-100);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--gray-500);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: white;
+  color: var(--gray-800);
+  box-shadow: var(--shadow);
+}
+
+/* === Input Groups === */
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group > label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  transition: border-color 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.input-wrapper input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  background: transparent;
+  text-align: right;
+}
+
+.input-wrapper input::placeholder {
+  color: var(--gray-400);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.unit {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-400);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+/* === Radio Group === */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: white;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.radio-label:hover {
+  border-color: var(--gray-300);
+}
+
+.radio-label:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.radio-label input[type="radio"] {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+
+.radio-label span {
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+/* === Calculate Button === */
+.calc-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.calc-btn:hover {
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.calc-btn:active {
+  transform: scale(0.98);
+}
+
+/* === Result Box === */
+.result-box {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 20px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+
+.result-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.result-row.highlight {
+  background: var(--accent-light);
+  margin: 4px -20px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border-bottom: none;
+}
+
+.result-row.highlight .result-label {
+  color: var(--gray-700);
+  font-weight: 600;
+}
+
+.result-row.highlight .result-value {
+  color: #b45309;
+  font-size: 1.1rem;
+}
+
+.result-row.total {
+  background: var(--primary-light);
+  margin: 4px -20px;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  border-bottom: none;
+}
+
+.result-row.total .result-label {
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.result-row.total .result-value {
+  color: var(--primary-dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* === Tip Box === */
+.tip-box {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.tip-box strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+
+.tip-box p {
+  font-size: 0.82rem;
+  color: var(--gray-500);
+  line-height: 1.7;
+}
+
+/* === Tax Table === */
+.tax-table {
+  background: white;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.tax-table strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--gray-700);
+  margin-bottom: 12px;
+}
+
+.tax-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.tax-table th {
+  background: var(--gray-50);
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--gray-600);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.tax-table td {
+  padding: 10px 12px;
+  text-align: center;
+  color: var(--gray-700);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+/* === Insurance Table === */
+.ins-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ins-table th {
+  background: var(--gray-50);
+  padding: 10px 8px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--gray-600);
+  border-bottom: 2px solid var(--gray-200);
+  font-size: 0.82rem;
+}
+
+.ins-table td {
+  padding: 10px 8px;
+  text-align: center;
+  color: var(--gray-700);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.ins-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.ins-table .total-row td {
+  border-top: 2px solid var(--gray-300);
+  border-bottom: none;
+  padding-top: 14px;
+}
+
+/* === Footer === */
+.footer {
+  text-align: center;
+  padding: 32px 16px;
+  margin-top: 24px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.footer p {
+  font-size: 0.78rem;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .app {
+    padding: 12px;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .tab {
+    font-size: 0.78rem;
+    padding: 8px 4px;
+  }
+
+  .input-wrapper input {
+    font-size: 1rem;
+  }
+
+  .result-value {
+    font-size: 0.9rem;
+  }
+
+  .ins-table th,
+  .ins-table td {
+    padding: 8px 4px;
+    font-size: 0.78rem;
+  }
+}
